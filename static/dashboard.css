@@ -1,0 +1,42 @@
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6f8;
+    margin: 0;
+    padding: 0;
+    text-align: center;
+}
+
+h1 {
+    margin-top: 50px;
+    color: #333;
+}
+
+a {
+    text-decoration: none;
+}
+
+button {
+    display: block;
+    margin: 20px auto;
+    padding: 15px 30px;
+    font-size: 16px;
+    border: none;
+    border-radius: 8px;
+    background-color: #0d84af;
+    color: white;
+    cursor: pointer;
+    transition: 0.3s ease;
+    width: 220px;
+}
+
+button:hover {
+    background-color: #084268;
+}
+
+.Logout_button{
+    background-color: #e74c3c;
+}
+
+.Logout_button:hover {
+    background-color: #c0392b;
+}

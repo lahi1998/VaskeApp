@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='machine.css') }}">
+    <title>Maskiner</title>
+</head>
+
+<body>
+    <h1>Maskiner</h1>
+
+
+    <a href="{{ url_for('machine.return_dashboard') }}" class="back-btn">
+        Tilbage til dashboard
+    </a>
+
+    {% for m in machines %}
+    <div class="machine">
+        <h3>{{ m.name }}</h3>
+
+        <div class="slots">
+            {% for slot in ["07-09","09-11","11-13","13-15","15-17","17-19"] %}
+
+            {% if slot in booked.get(m.id, []) %}
+            <button disabled>{{ slot }} - Optaget</button>
+            {% else %}
+            <form method="POST" action="/reserve/{{ m.id }}">
+                <input type="hidden" name="time_slot" value="{{ slot }}">
+                <button type="submit">{{ slot }}</button>
+            </form>
+            {% endif %}
+
+            {% endfor %}
+        </div>
+    </div>
+    {% endfor %}
+</body>
+
+</html>

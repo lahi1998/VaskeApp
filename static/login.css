@@ -1,0 +1,61 @@
+/* Reset + base */
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #084268, #0d84af);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Card container */
+form {
+    background: white;
+    padding: 30px 40px;
+    border-radius: 12px;
+    box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+    display: flex;
+    flex-direction: column;
+    width: 280px;
+}
+
+/* Title */
+h1 {
+    text-align: center;
+    color: white;
+    font-size: 28px;
+}
+
+/* Inputs */
+input {
+    margin-bottom: 15px;
+    padding: 10px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 14px;
+    transition: 0.2s;
+}
+
+input:focus {
+    outline: none;
+    border-color: #0d84af;
+    box-shadow: 0 0 5px rgba(52,152,219,0.3);
+}
+
+/* Button */
+button {
+    padding: 10px;
+    border: none;
+    border-radius: 6px;
+    background-color: #0d84af;
+    color: white;
+    font-size: 15px;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+button:hover {
+    background-color: #084268;
+}
+

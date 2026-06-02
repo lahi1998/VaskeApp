@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='crud_machine.css') }}">
+    <title>Document</title>
+</head>
+
+<!-- not functional yet -->
+
+<body>
+
+    <h1>Maskiner</h1>
+
+    <a href="{{ url_for('machine.return_dashboard') }}" class="back-btn">
+        Tilbage til dashboard
+    </a>
+
+    <!-- CREATE -->
+    <form method="POST" action="/admin/machines/create">
+        <input type="text" name="name" placeholder="Machine name" required>
+        <input type="text" name="type" placeholder="washer/dryer" required>
+        <button type="submit">Create</button>
+    </form>
+
+    {% for m in machines %}
+    <div class="machine">
+        <h3>{{ m.name }}</h3>
+
+        <!-- UPDATE -->
+        <form method="POST" action="/admin/machines/update/{{ m.id }}">
+            <input type="text" name="name" value="{{ m.name }}">
+            <input type="text" name="type" value="{{ m.type }}">
+            <button type="submit">Edit</button>
+        </form>
+
+        <!-- DELETE -->
+        <form method="POST" action="/admin/machines/delete/{{ m.id }}">
+            <button type="submit">Delete</button>
+        </form>
+    </div>
+    {% endfor %}
+
+</body>
+
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="stylesheet" href="{{ url_for('static', filename='dashboard.css') }}">
+    <title>Bruger</title>
+</head>
+
+<body>
+    <h1>User Dashboard</h1>
+    <a href="{{ url_for('machine.show_machines') }}">
+        <button>Reserver maskine</button>
+    </a>
+
+    <a href="{{ url_for('auth.logout') }}">
+        <button class="Logout_button">Log ud</button>
+    </a>
+</body>
+
+</html>
